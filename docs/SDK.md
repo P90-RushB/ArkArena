@@ -16,11 +16,38 @@ agentark-godot inspect /path/to/task/manifest.json
 agentark-godot check-eval-config /path/to/evaluation.json
 ```
 
-The wheel alone cannot run a game: obtain a compatible trusted Godot runtime and
-licensed task package separately. The private development engine/catalog is not
-included or authorized for publication by installing this Apache-licensed wrapper.
-For a packaged runtime use the config's `runtime.executable` and `packaged` fields;
-for a development engine use `runtime.project`. Config checks perform no inference.
+The [ModelScope release manifest](https://modelscope.cn/datasets/P90RushB/ArkArena-Releases/resolve/master/env/0.1.0/manifest.json)
+lists the Windows x64 Hall runtime and the independent task ZIPs with SHA-256.
+For this release, extract the Hall archive and use `ArkArenaHall/Godot.exe` as
+`runtime.executable` and `ArkArenaHall/runtime` as `runtime.project` in the
+evaluation config. Leave `runtime.packaged` false so the SDK passes the runtime
+directory to Godot. Set `task` to the versioned task ZIP. Config checks perform
+no inference.
+
+To verify startup and read the first seat's observation without calling a model,
+run this Python example from the directory containing the extracted Hall and the
+downloaded Gomoku ZIP:
+
+```python
+import asyncio
+from pathlib import Path
+
+from agentark_godot import Arena
+
+
+async def main():
+    hall = Path("ArkArenaHall").resolve()
+    async with await Arena.launch(
+        executable=str(hall / "Godot.exe"), project=hall / "runtime", graphics=True
+    ) as arena:
+        await arena.load_pack("ArkArena-Task-gomoku-0.1.1-godot4.6.3.zip")
+        await arena.reset(seed=42, mode="sync")
+        seat = arena.agent(arena.episode_agents[0])
+        print(await seat.observe(purpose="passive"))
+
+
+asyncio.run(main())
+```
 
 Install the appropriate optional provider dependencies first (`[api]` for
 chat-completions, `[litellm]` for LiteLLM); Codex needs its separately installed
