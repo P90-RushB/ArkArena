@@ -64,7 +64,8 @@ class ArchivedFramesTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         # A new child lets the Windows workspace create its private ACL.
-        self.root = Path(temporary.name) / 'workspace'
+        # macOS may give TemporaryDirectory a symlinked /var prefix.
+        self.root = Path(temporary.name).resolve() / 'workspace'
         self.workspace = FileWorkspace(self.root, run_id='run-1', agent_id='own')
 
     def view(self, attempts=('attempt-1',)):
