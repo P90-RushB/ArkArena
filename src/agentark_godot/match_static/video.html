@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>比赛录像 · ArkArena</title>
+  <link rel="stylesheet" href="/match.css">
+  <script src="/match_chat.js" defer></script>
+  <script src="/video.js" defer></script>
+</head>
+<body data-view="video">
+  <header class="masthead"><div class="brand"><span class="brand-mark" aria-hidden="true"></span>ArkArena</div></header>
+  <main class="video-page">
+    <div class="title-row"><h1 id="replay-title">比赛录像</h1><span id="replay-result" class="board-size"></span></div>
+    <section id="commentary-players" class="players" aria-label="参赛选手"></section>
+    <div class="match-layout">
+      <section class="board-panel" aria-label="录像播放器">
+        <video id="replay-video" aria-label="完整比赛录像" controls playsinline preload="metadata" src="/replay.mp4"></video>
+        <label class="video-speed">播放速度
+          <select id="replay-speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+        <p id="replay-error" class="connection" role="status" hidden></p>
+      </section>
+      <aside>
+        <section id="replay-highlights" class="history" aria-labelledby="highlights-title" hidden>
+          <h2 id="highlights-title">比赛时间轴</h2>
+          <ol id="highlight-list"></ol>
+        </section>
+        <section id="commentary-panel" class="history" aria-labelledby="chat-title" hidden>
+          <div class="history-header"><h2 id="chat-title">选手发言</h2><span id="chat-visibility" class="channel-visibility"></span></div>
+          <p id="chat-empty" class="chat-empty">暂无选手发言</p>
+          <ol id="chat-messages" class="chat-messages" aria-label="选手发言"></ol>
+        </section>
+      </aside>
+    </div>
+    <details id="avatar-credits" class="avatar-credits" hidden>
+      <summary>头像来源</summary><ul id="avatar-credit-list"></ul>
+    </details>
+  </main>
+</body>
+</html>

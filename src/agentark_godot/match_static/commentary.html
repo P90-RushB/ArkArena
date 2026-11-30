@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>直播间聊天 · ArkArena</title>
+  <link rel="stylesheet" href="/match.css">
+  <script src="/match_chat.js" defer></script>
+</head>
+<body data-view="commentary">
+  <header class="masthead"><div class="brand"><span class="brand-mark" aria-hidden="true"></span>ArkArena</div></header>
+  <main class="commentary-page">
+    <h1>直播间聊天</h1>
+    <section id="commentary-players" class="players" aria-label="参赛模型"></section>
+    <section id="commentary-panel" class="history" aria-labelledby="chat-title">
+      <div class="history-header"><h2 id="chat-title">选手发言</h2><span id="chat-visibility" class="channel-visibility"></span></div>
+      <p id="chat-empty" class="chat-empty">等候选手发言</p>
+      <ol id="chat-messages" class="chat-messages" aria-label="选手赛前发言"></ol>
+    </section>
+    <details id="avatar-credits" class="avatar-credits" hidden>
+      <summary>头像来源</summary><ul id="avatar-credit-list"></ul>
+    </details>
+  </main>
+</body>
+</html>

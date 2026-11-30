@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>HumanView · AgentArk</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="HumanView home"><span class="brand-mark" aria-hidden="true">A</span><span>AgentArk <strong>HumanView</strong></span></a>
+    <div class="header-meta"><span class="badge">READ ONLY · 只读</span><span id="connection" role="status">Connecting / 连接中</span></div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Record selection">
+      <div class="sidebar-heading"><span class="eyebrow">EVIDENCE EXPLORER</span><h1>运行记录 <span>Run archive</span></h1></div>
+      <label for="run-select">Run / 运行</label><select id="run-select"><option value="">Loading…</option></select>
+      <label for="attempt-select">Attempt / 尝试</label><select id="attempt-select"><option value="">All attempts / 全部</option></select>
+      <label for="agent-select">Agent / 智能体</label><select id="agent-select"><option value="">All permitted / 授权可见</option></select>
+      <section class="scope-card" aria-labelledby="scope-title"><span class="eyebrow" id="scope-title">ACCESS SCOPE / 可见范围</span><strong id="scope-label">—</strong><p id="scope-description">Only the selected server-side projection is available. 仅提供服务端授权投影。</p></section>
+      <section class="retention-card"><h2>原始记录 · Retention</h2><p id="retention">Checking archive…</p><p class="muted">Archived evidence, not re-simulated gameplay. 未录制内容不会被重建。</p></section>
+      <p class="sidebar-footer">Local inspection · 本地查看<br>No model calls or actions are sent.</p>
+    </aside>
+    <main>
+      <section class="page-heading"><div><span class="eyebrow">OBSERVE. TRACE. UNDERSTAND.</span><h2>每一步，都有出处。<span>Every step, in context.</span></h2></div><div class="live-controls"><label class="follow"><input id="follow" type="checkbox" checked> Follow archive / 跟随记录</label><button id="refresh" type="button">Refresh / 刷新</button></div></section>
+      <div id="notice" role="alert" hidden></div>
+      <section class="metrics" aria-label="Archive statistics"><div><strong id="event-count">0</strong><span>Archived records / 记录</span></div><div><strong id="attempt-count">0</strong><span>Attempts / 尝试</span></div><div><strong id="agent-count">0</strong><span>Visible agents / 可见智能体</span></div><div><strong id="media-count">—</strong><span>Image files / 图像文件</span></div></section>
+      <div class="inspection-grid">
+        <section class="timeline-panel" aria-labelledby="timeline-title"><div class="panel-heading"><h3 id="timeline-title">Timeline <span>时间线</span></h3><span id="shown-count" class="subtle">0</span></div><label class="search-label" for="search">Filter records / 筛选记录</label><input id="search" type="search" placeholder="Kind, decision, text…"><div id="timeline" class="timeline" aria-label="Recorded events"><p class="empty">No records yet / 暂无记录</p></div><button id="load-more" class="load-more" type="button" hidden>Load more / 加载更多</button></section>
+        <section class="inspector" aria-labelledby="record-title"><div class="panel-heading"><div><span id="record-kicker" class="eyebrow">SELECT A RECORD / 选择记录</span><h3 id="record-title">等待归档 · Waiting for evidence</h3></div><span id="record-kind" class="badge" hidden></span></div><div id="record-identity" class="identity-strip"></div>
+          <div id="empty-inspector" class="empty-inspector"><span class="empty-symbol" aria-hidden="true">◎</span><h3>原始观察，而不是猜测</h3><p>Select a timeline record to inspect original observations, images, actions and recorded model calls.</p><p>选择时间线记录，查看原始观察、图像、动作及已录制的模型调用。</p></div>
+          <div id="record-body" hidden>
+            <p id="record-omissions" class="info-note" hidden></p>
+            <nav class="tabs" aria-label="Record sections"><button type="button" data-tab="observation" class="active" aria-pressed="true">Observation / 观察</button><button type="button" data-tab="interaction" aria-pressed="false">Action & feedback / 交互</button><button type="button" data-tab="model" aria-pressed="false">Model calls / 模型</button><button type="button" data-tab="raw" aria-pressed="false">Raw & files / 原始</button></nav>
+            <section id="tab-observation" class="tab-panel"><div class="display-controls" role="group" aria-label="Human display only / 仅人类显示"><span>Display / 显示</span><button type="button" data-display="game" aria-pressed="false">Game / 游戏画面</button><button type="button" data-display="character" aria-pressed="false">Character / 字符</button><button type="button" data-display="both" class="active" aria-pressed="true">Both / 同时</button><small>Changes this view only, never model input / 不改变模型输入</small></div><div id="images" class="images"></div><div id="observation-text" class="character-observation" hidden></div><div id="observation"></div><div id="prompt"></div></section>
+            <section id="tab-interaction" class="tab-panel" hidden><div id="action"></div><div id="feedback"></div><div id="errors"></div></section>
+            <section id="tab-model" class="tab-panel" hidden><p class="info-note">Only actually recorded calls are shown. Provider-hidden context is unavailable. 只显示实际录制的调用，不推测服务商隐藏上下文。</p><div id="model-calls"></div></section>
+            <section id="tab-raw" class="tab-panel" hidden><p class="info-note">Original archived files remain distinct from the viewer’s presentation. 原始归档与展示层分离；不会把摘要冒充原文。</p><div id="files"></div><details open><summary>Record manifest / 记录清单</summary><pre id="raw"></pre></details></section>
+          </div>
+        </section>
+      </div>
+      <footer>AgentArk HumanView · Own/public/evaluator scopes are enforced by the server, not by these controls. 可见范围由服务端限制。</footer>
+    </main>
+  </div>
+</body>
+</html>

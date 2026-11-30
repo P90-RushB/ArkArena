@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Task configuration · AgentArk</title><link rel="stylesheet" href="/configure.css"><script defer src="/configure.js"></script></head>
+<body>
+  <header><a class="brand" href="/">A <span>AgentArk <b>Task configuration</b></span></a><span class="badge">LOCAL · NO INFERENCE</span></header>
+  <main>
+    <div class="heading"><span class="eyebrow">ROLLOUT SETTINGS / 跨局配置</span><h1>一份配置，多局可复现。<span>One configuration. Reproducible attempts.</span></h1><p>Seed 策略属于 rollout，适用于所有 task。此页只校验并下载配置，不启动游戏或调用模型。</p></div>
+    <div class="layout">
+      <section class="panel"><h2>Seed schedule <span>跨局随机种子</span></h2>
+        <form id="controls">
+          <label for="seed">Base seed / 起始 seed</label><input id="seed" type="text" inputmode="numeric" value="0" required autocomplete="off" spellcheck="false"><small>精确有符号 64 位整数，支持负数；不接受小数。</small>
+          <label for="seed-mode">Seed mode / 跨局策略</label><select id="seed-mode"><option value="fixed">固定 Fixed · 每局使用相同 seed</option><option value="increment">累加 Increment · 每局 seed + 1</option></select>
+          <label for="max-attempts">Configured attempts / 策略更新批次数</label><input id="max-attempts" type="number" min="1" max="1000" step="1" value="3" required>
+          <button id="apply" type="submit">应用并校验 · Apply & validate</button>
+        </form>
+        <div class="preview"><span class="eyebrow">PHYSICAL GAME SEEDS / 各实际对局 SEED</span><p id="seed-preview">Loading…</p><p class="muted">每个 attempt 的局数由 JSON 中 games_per_attempt 配置，默认 1。第一局使用起始 seed。固定模式兼容旧配置；累加模式不回绕，溢出会在启动前拒绝。</p><p id="result-policy" class="muted" aria-live="polite">Loading result policy…</p></div>
+      </section>
+      <section class="panel editor"><div class="panel-top"><h2>Evaluation JSON <span>完整配置</span></h2><label class="file-button" for="import-file">导入 JSON<input id="import-file" type="file" accept=".json,application/json"></label></div>
+        <p class="muted">可编辑 task、agents、budget 等全部字段。请勿粘贴密钥，只填写环境变量名称。路径相对于最终配置文件的位置。</p>
+        <label for="config-text" class="sr-only">Complete evaluation configuration JSON</label><textarea id="config-text" spellcheck="false" aria-describedby="status"></textarea>
+        <div class="actions"><button id="read-json" type="button" class="secondary">读取 JSON 中的设置</button><button id="download" type="button" disabled>下载已校验配置</button><button id="reset" type="button" class="secondary">重置</button></div>
+        <p id="status" role="status" aria-live="polite">Loading configuration…</p>
+      </section>
+    </div>
+    <footer>同 seed 可复现程度由 task 的确定性契约决定。不同 seed 可改变随机内容，但不保证任意两个 seed 的地图绝不相同。<br>下载不会执行配置；运行前还会再次校验。此编辑器不会读取归档，也不会保存或覆盖服务器文件。</footer>
+  </main>
+</body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>五子棋 · ArkArena</title>
+  <link rel="stylesheet" href="/match.css">
+  <script src="/match_chat.js" defer></script>
+  <script src="/match.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>ArkArena</div>
+    <div id="status" class="status" role="status">连接中</div>
+  </header>
+  <main>
+    <div class="title-row">
+      <h1>五子棋</h1>
+      <span class="board-size">15 × 15</span>
+    </div>
+    <div class="match-layout">
+      <div class="board-panel">
+        <canvas id="board" width="880" height="880" role="img" aria-label="五子棋棋盘">五子棋棋盘</canvas>
+        <section class="playback" aria-label="回放控制">
+          <button type="button" id="prev" aria-label="上一手">←</button>
+          <input id="scrubber" type="range" aria-label="选择回放手数" min="0" max="0" value="0" disabled>
+          <button type="button" id="next" aria-label="下一手">→</button>
+          <button type="button" id="latest">回到最新</button>
+        </section>
+      </div>
+      <aside aria-label="比赛信息">
+        <section class="players" aria-label="席位">
+          <div class="player" id="black">
+            <span class="avatar" id="black-avatar" aria-hidden="true"></span>
+            <div class="identity"><strong id="black-name">黑方</strong><small id="black-model">模型未标注</small></div>
+            <span class="player-seat"><i aria-hidden="true" class="stone black"></i><span id="black-status"></span></span>
+          </div>
+          <div class="player" id="white">
+            <span class="avatar" id="white-avatar" aria-hidden="true"></span>
+            <div class="identity"><strong id="white-name">白方</strong><small id="white-model">模型未标注</small></div>
+            <span class="player-seat"><i aria-hidden="true" class="stone white"></i><span id="white-status"></span></span>
+          </div>
+        </section>
+        <section id="commentary-panel" class="history" aria-labelledby="chat-title" hidden>
+          <div class="history-header"><h2 id="chat-title">直播间聊天</h2><span id="chat-visibility" class="channel-visibility"></span></div>
+          <p id="chat-empty" class="chat-empty">等候选手发言</p>
+          <ol id="chat-messages" class="chat-messages" aria-label="选手赛前发言"></ol>
+        </section>
+        <section class="history" aria-labelledby="history-title">
+          <div class="history-header"><h2 id="history-title">落子记录</h2><output id="position" for="scrubber">第 0 手</output></div>
+          <p id="empty-history">等待第一手落子</p>
+          <ol id="moves" aria-label="落子列表"></ol>
+        </section>
+        <p id="connection" class="connection" role="status" hidden>暂时无法更新，正在重新连接。</p>
+        <details id="avatar-credits" class="avatar-credits" hidden>
+          <summary>头像来源</summary><ul id="avatar-credit-list"></ul>
+        </details>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

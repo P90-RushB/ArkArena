@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArkArena 上手"
+  short_description: "Set up ArkArena and watch or play a match"
+  default_prompt: "用 $arkarena-get-started 帮我开始一场 ArkArena 对局。"

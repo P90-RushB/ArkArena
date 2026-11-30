@@ -1,0 +1,6 @@
+include LICENSE README.md SECURITY.md RELEASE_READINESS.md
+prune tests
+prune tools
+prune build
+prune dist
+global-exclude *.pyc
