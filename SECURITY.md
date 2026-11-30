@@ -1,5 +1,7 @@
 # Security and trust boundary
 
+[简体中文](SECURITY.zh-CN.md)
+
 The SDK is Apache-2.0 licensed. Separately distributed runtimes and tasks
 include their own terms and notices.
 

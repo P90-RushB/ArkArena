@@ -1,79 +1,119 @@
 # ArkArena SDK guide
 
-## Installed quickstart
+[简体中文](SDK.zh-CN.md)
 
-For a checkout, use `python -m pip install .`. Install the `test` extra and
-run `python -m pytest -q tests` for the included portable unit tests.
+Use the Python SDK to control a local match, run model evaluations, and verify
+records. Researchers can call the SDK or CLI directly with their own model
+provider. The desktop Hall is optional.
 
-Use a virtual environment and install the supplied candidate wheel:
+## Install the SDK and runtime
 
-```sh
+Install Python 3.11 or later. Download the wheel, the runtime for your OS, and
+the Gomoku task ZIP. The release manifests give the version and SHA-256 of
+each file. Keep the task ZIP intact and extract the runtime into your working directory.
+
+- [SDK 0.15.0.dev2 wheel and sdist](https://modelscope.cn/datasets/P90RushB/ArkArena-Releases/resolve/master/sdk/0.15.0.dev2/manifest.json)
+- [Research runtimes and task packs](https://modelscope.cn/datasets/P90RushB/ArkArena-Releases/resolve/master/env/0.1.1/manifest.json)
+
+| Platform | SDK runtime executable | Runtime directory |
+| --- | --- | --- |
+| Windows x64 | `ArkArena-Runtime-Windows-x64/bin/godot.exe` | `ArkArena-Runtime-Windows-x64/runtime` |
+| Linux x86-64, glibc 2.38 or newer | `ArkArena-Runtime-Linux-x64/bin/godot` | `ArkArena-Runtime-Linux-x64/runtime` |
+
+The released runtime and task packs use Godot 4.6.3. Extract the Linux tarball
+with `tar -xzf` to preserve the executable bit. Linux runtime tests ran on
+Ubuntu 24.04 under WSL2. For the Windows Hall 0.1.0
+download, you can also use `ArkArenaHall/Godot.exe` and `ArkArenaHall/runtime`
+directly. The Python package has offline CI coverage on macOS.
+
+**Windows PowerShell**
+
+```powershell
 python -m venv .venv
-. .venv/bin/activate
-python -m pip install /path/to/agentark_godot-VERSION-py3-none-any.whl
-agentark-godot --help
-agentark-godot inspect /path/to/task/manifest.json
-agentark-godot check-eval-config /path/to/evaluation.json
+.venv\Scripts\python.exe -m pip install "./agentark_godot-0.15.0.dev2-py3-none-any.whl[api]"
+.venv\Scripts\python.exe -m agentark_godot doctor
 ```
 
-The [ModelScope release manifest](https://modelscope.cn/datasets/P90RushB/ArkArena-Releases/resolve/master/env/0.1.0/manifest.json)
-lists the Windows x64 Hall runtime and the independent task ZIPs with SHA-256.
-For this release, extract the Hall archive and use `ArkArenaHall/Godot.exe` as
-`runtime.executable` and `ArkArenaHall/runtime` as `runtime.project` in the
-evaluation config. Leave `runtime.packaged` false so the SDK passes the runtime
-directory to Godot. Set `task` to the versioned task ZIP. Config checks perform
-no inference.
+**Linux shell**
 
-To verify startup and read the first seat's observation without calling a model,
-run this Python example from the directory containing the extracted Hall and the
-downloaded Gomoku ZIP:
-
-```python
-import asyncio
-from pathlib import Path
-
-from agentark_godot import Arena
-
-
-async def main():
-    hall = Path("ArkArenaHall").resolve()
-    async with await Arena.launch(
-        executable=str(hall / "Godot.exe"), project=hall / "runtime", graphics=True
-    ) as arena:
-        await arena.load_pack("ArkArena-Task-gomoku-0.1.1-godot4.6.3.zip")
-        await arena.reset(seed=42, mode="sync")
-        seat = arena.agent(arena.episode_agents[0])
-        print(await seat.observe(purpose="passive"))
-
-
-asyncio.run(main())
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install "./agentark_godot-0.15.0.dev2-py3-none-any.whl[api]"
+.venv/bin/python -m agentark_godot doctor
 ```
 
-Install the appropriate optional provider dependencies first (`[api]` for
-chat-completions, `[litellm]` for LiteLLM); Codex needs its separately installed
-and authenticated CLI. Keep credentials in the named environment variables,
-not config literals. With a configured provider, explicit budget and
-authorization for model usage, put the local configuration and run outputs
-under the ignored `local_save/` directory:
+For a source checkout use `python -m pip install '.[api]'`. Use the Python
+interpreter in your environment in the following commands.
+
+## Run a full match without a model
+
+Get [gomoku_smoke.py](../examples/research/gomoku_smoke.py) from this repository.
+It reads each seat's observation, submits nine scripted actions, waits for the
+runtime to settle each action, and checks the natural terminal outcome. The
+command writes a verified match journal when given a new record path.
+
+**Windows PowerShell**
+
+```powershell
+.venv\Scripts\python.exe gomoku_smoke.py ./ArkArena-Runtime-Windows-x64/bin/godot.exe ./ArkArena-Runtime-Windows-x64/runtime ./ArkArena-Task-gomoku-0.1.1-godot4.6.3.zip --record gomoku-record.json
+```
+
+**Linux shell**
+
+```bash
+.venv/bin/python gomoku_smoke.py ./ArkArena-Runtime-Linux-x64/bin/godot ./ArkArena-Runtime-Linux-x64/runtime ./ArkArena-Task-gomoku-0.1.1-godot4.6.3.zip --record gomoku-record.json
+```
+
+You should see a black win at tick 9, with `terminated: true` and
+`truncated: false`. To verify and then re-execute the recorded moves in a
+fresh runtime, point the following commands at the same runtime and task:
 
 ```sh
-agentark-godot evaluate local_save/evaluation.json --output local_save/new-run --allow-model-calls
-agentark-godot verify-record local_save/new-run/record.json
-agentark-godot export-humanview local_save/new-run/workspace/agents local_save/private-web --agent ROLE --allow-private-export
+python -m agentark_godot verify-record gomoku-record.json
+python -m agentark_godot replay --godot PATH_TO_EXECUTABLE --project PATH_TO_RUNTIME --task ArkArena-Task-gomoku-0.1.1-godot4.6.3.zip --record gomoku-record.json
 ```
 
-Use schema `agentark.evaluation/0.2` for durable workspaces. Replace ROLE with the
-configured task role. Export includes only selected retained originals, not missing
-video or simulated replay; open `local_save/private-web/index.html` to inspect it locally.
-Anyone holding that folder can read its included data. Do not publish it without
-review. Exact replay is a separate `replay` command requiring a compatible runtime
-and a task/record that declares the capability. A failed/unqualified run is not a
-successful evaluation merely because it produced files.
+## Run a model evaluation
 
-Provider options include chat-completions, LiteLLM (optional `litellm` extra), and
-Codex CLI. `simple` preserves the legacy default, `simple_agent` adds generic
-context management, and `codex_agent` uses per-agent native CLI sessions. Provider
-and harness capability/permission checks remain enforced independently.
+Copy [gomoku-evaluation.json](../examples/research/gomoku-evaluation.json) into
+your working directory. Paths in it are relative to the config file. On Linux,
+set `runtime.executable` and `runtime.project` to the Linux paths in the
+table. These runtimes use a project directory, so keep `runtime.packaged`
+unset or false. The supplied config uses a headless structured observation.
+Image-based tasks require their documented graphics and observation settings.
+
+For both `black` and `white`, replace `base_url` with your provider's API base
+(typically ending in `/v1`) and set the model ID. Set the API keys in the
+environment variables named by `api_key_env`. The `api` extra supports
+Chat Completions-compatible providers. The optional `litellm` extra and a
+separately installed, authenticated Codex CLI are other supported transports.
+
+```sh
+python -m agentark_godot check-eval-config gomoku-evaluation.json
+python -m agentark_godot doctor --config gomoku-evaluation.json
+python -m agentark_godot evaluate gomoku-evaluation.json --output ./gomoku-run --allow-model-calls
+python -m agentark_godot verify-record ./gomoku-run/record.json
+```
+
+Use a new local output directory for each run. The first two commands are
+offline. The evaluate command calls configured models and may incur charges.
+`budget.max_calls` is shared across seats. Record the runtime, task, model
+IDs, seed and config when comparing runs. Swap colors when comparing two
+models in Gomoku. Treat budget exhaustion and truncation separately from a
+natural win or loss.
+
+Schema `agentark.evaluation/0.2` enables durable role workspaces. The
+`simple` harness is the default, `simple_agent` adds generic context management,
+and `codex_agent` uses per-agent Codex sessions. To export retained material for
+the black seat, use:
+
+```sh
+python -m agentark_godot export-humanview ./gomoku-run/workspace/agents ./gomoku-black-view --agent black --allow-private-export
+```
+
+Open `gomoku-black-view/index.html` locally. The export contains private
+retained originals for the chosen role. Review it before sharing. Exact replay
+requires matching runtime/task identity and a task that declares replay support.
 
 ## Archived camera windows
 

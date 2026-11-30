@@ -1,0 +1,39 @@
+{
+  "schema": "agentark.evaluation/0.2",
+  "runtime": {
+    "executable": "./ArkArenaHall/Godot.exe",
+    "project": "./ArkArenaHall/runtime",
+    "graphics": false
+  },
+  "task": "./ArkArena-Task-gomoku-0.1.1-godot4.6.3.zip",
+  "seed": 42,
+  "mode": "sync",
+  "action_mode": "func",
+  "task_config": {
+    "board_size": 9,
+    "viewer_display": "character"
+  },
+  "agents": {
+    "black": {
+      "provider": "chat_completions",
+      "base_url": "https://api.example.invalid/v1",
+      "model": "SET_BLACK_MODEL",
+      "api_key_env": "ARKARENA_BLACK_API_KEY"
+    },
+    "white": {
+      "provider": "chat_completions",
+      "base_url": "https://api.example.invalid/v1",
+      "model": "SET_WHITE_MODEL",
+      "api_key_env": "ARKARENA_WHITE_API_KEY"
+    }
+  },
+  "budget": {
+    "max_calls": 96,
+    "max_output_tokens_per_call": 512
+  },
+  "limits": {
+    "wall_timeout": 600,
+    "model_timeout": 30,
+    "max_decisions_per_agent": 41
+  }
+}

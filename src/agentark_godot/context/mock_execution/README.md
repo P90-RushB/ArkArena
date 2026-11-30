@@ -1,10 +1,17 @@
 # Private durable local MOCK execution (explicit opt-in)
 
+English | [简体中文](README.zh-CN.md)
+
 This package is the G3 **local-mock** slice. Import it explicitly; no harness,
 provider, evaluator, task, configuration, package-version or top-level-export
 wiring was changed. It contains no network adapter, SDK, model tool, action
 callback, live restart, cross-attempt cache, or production receipt conversion.
 The approved design is `G3_MOCK_EXECUTOR_DESIGN.md`, revision M2.
+
+This document covers only `context.mock_execution`, not the SDK's separate
+native execution or harness integrations. Historical design and review names
+identify the original evidence; they are not required bundled inputs or claims
+of installed runtime qualification.
 
 ## Minimal trusted-caller flow
 

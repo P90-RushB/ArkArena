@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentark-godot"
-version = "0.15.0.dev1"
-description = "Task-extensible multi-agent Godot evaluation runtime client"
+version = "0.15.0.dev2"
+description = "Python SDK for AI games and multi-agent evaluation with ArkArena"
 readme = "README.md"
 license = {file = "LICENSE"}
 classifiers = ["License :: OSI Approved :: Apache Software License"]
@@ -15,6 +15,7 @@ dependencies = ["websockets>=14,<17"]
 [project.urls]
 Homepage = "https://aiplayer.party"
 Repository = "https://github.com/P90-RushB/ArkArena"
+Documentation = "https://github.com/P90-RushB/ArkArena/blob/main/docs/SDK.md"
 Issues = "https://github.com/P90-RushB/ArkArena/issues"
 
 [project.optional-dependencies]
@@ -32,4 +33,4 @@ arkarena-match = "agentark_godot.match_server:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-agentark_godot = ["humanview_static/*.html", "humanview_static/*.css", "humanview_static/*.js", "match_static/*.html", "match_static/*.css", "match_static/*.js", "_notices/agentark_simple_context/*", "context/README.md", "context/mock_execution/README.md"]
+agentark_godot = ["humanview_static/*.html", "humanview_static/*.css", "humanview_static/*.js", "match_static/*.html", "match_static/*.css", "match_static/*.js", "_notices/agentark_simple_context/*", "context/README*.md", "context/mock_execution/README*.md"]

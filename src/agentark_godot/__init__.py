@@ -1,9 +1,9 @@
-"""AgentArk Godot public evaluation API."""
+"""ArkArena public evaluation API."""
 from .roster import resolve_agents
 from .errors import ArenaError, ActionRejected, ProtocolError, RuntimeFailure, ActionParseError
 
 __all__ = ["Arena", "AgentView", "ArenaError", "ActionRejected", "ProtocolError", "RuntimeFailure", "ActionParseError", "resolve_agents"]
-__version__ = "0.15.0.dev1"
+__version__ = "0.15.0.dev2"
 
 
 def __getattr__(name):

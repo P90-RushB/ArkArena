@@ -1,4 +1,6 @@
-# Wrapper release readiness
+# SDK release readiness
+
+[简体中文](RELEASE_READINESS.zh-CN.md)
 
 The scope of a Python SDK release is the source, resources, notices, and
 portable tests. Game projects, native binaries, asset packs, logs, run evidence and any

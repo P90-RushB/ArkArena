@@ -1,5 +1,7 @@
 # Component-scoped AgentArk adaptation notices
 
+English | [简体中文](COMPONENT_SCOPE.zh-CN.md)
+
 The accompanying LICENSE and NOTICE apply to the limited AgentArk SimpleAgent
 adaptations identified in UPSTREAM.md. They are exact retained upstream files.
 They do **not** select, change, or declare the license of this entire Godot
@@ -22,3 +24,6 @@ copyright-owner line was invented.
 These files are installed package data under
 `agentark_godot/_notices/agentark_simple_context/`. They can be read with
 `importlib.resources.files('agentark_godot')` without a repository checkout.
+
+The [Chinese provenance translation](UPSTREAM.zh-CN.md) is provided for reference.
+The unchanged English UPSTREAM.md, LICENSE and NOTICE remain the source records.

@@ -1,4 +1,10 @@
-include LICENSE README.md SECURITY.md RELEASE_READINESS.md
+include LICENSE README.md README.zh-CN.md
+include SECURITY.md SECURITY.zh-CN.md RELEASE_READINESS.md RELEASE_READINESS.zh-CN.md
+include docs/SDK.md docs/SDK.zh-CN.md
+include examples/research/gomoku_smoke.py examples/research/gomoku-evaluation.json
+include skills/arkarena-get-started/SKILL.md
+include skills/arkarena-get-started/agents/openai.yaml
+include skills/arkarena-get-started/references/zh-CN.md
 prune tests
 prune tools
 prune build

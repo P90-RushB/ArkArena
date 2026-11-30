@@ -15,6 +15,16 @@ PATTERNS = {
 MAX_MEMBER = 32 * 1024 * 1024
 MAX_TOTAL = 128 * 1024 * 1024
 MAX_MEMBERS = 10000
+SDIST_FILES = {
+ 'README.md', 'README.zh-CN.md', 'SECURITY.md', 'SECURITY.zh-CN.md',
+ 'RELEASE_READINESS.md', 'RELEASE_READINESS.zh-CN.md', 'MANIFEST.in',
+ 'pyproject.toml', 'setup.cfg', 'PKG-INFO', 'LICENSE', 'LICENSE.txt',
+ 'LICENSE.md', 'NOTICE', 'NOTICE.txt', 'docs/SDK.md', 'docs/SDK.zh-CN.md',
+ 'examples/research/gomoku_smoke.py', 'examples/research/gomoku-evaluation.json',
+ 'skills/arkarena-get-started/SKILL.md',
+ 'skills/arkarena-get-started/agents/openai.yaml',
+ 'skills/arkarena-get-started/references/zh-CN.md',
+}
 
 def scan_bytes(data: bytes) -> list[str]:
  return [name for name, pattern in PATTERNS.items() if re.search(pattern, data)]
@@ -35,7 +45,10 @@ def check(path: Path, public: bool = False) -> dict:
    allowed=(len(p.parts)>1 and (p.parts[0]=='agentark_godot' or p.parts[0].startswith('agentark_godot-') and p.parts[0].endswith('.dist-info')))
   else:
    q=p.parts[1:]
-   allowed=bool(q) and (q[0] in ('README.md','SECURITY.md','RELEASE_READINESS.md','MANIFEST.in','pyproject.toml','setup.cfg','PKG-INFO','LICENSE','LICENSE.txt','LICENSE.md','NOTICE','NOTICE.txt') or q[0]=='src' and len(q)>1 and (q[1]=='agentark_godot' or q[1]=='agentark_godot.egg-info'))
+   allowed=bool(q) and (
+    '/'.join(q) in SDIST_FILES
+    or len(q)>1 and q[0]=='src' and q[1] in ('agentark_godot', 'agentark_godot.egg-info')
+   )
   if not allowed: issues.append([name,'outside wrapper publication allowlist'])
   if any(x in p.parts for x in ('.git','.env','__pycache__')) or p.suffix in ('.pyc','.so','.dll','.exe','.glb','.mp4','.pck'):
    issues.append([name,'private/generated/native payload'])

@@ -1,40 +1,36 @@
 # ArkArena
 
-**看两位 AI 打一局，也可以自己坐上一个席位。**
+[简体中文](https://github.com/P90-RushB/ArkArena/blob/main/README.zh-CN.md)
 
-[打开 ArkArena Hub](https://aiplayer.party) · [Windows 大厅下载](https://modelscope.cn/datasets/P90RushB/ArkArena-Releases/resolve/master/env/0.1.0/windows-x64/ArkArena-Hall-0.1.0-Windows-x64.zip) · [把上手指南交给你的 AI](skills/arkarena-get-started/SKILL.md) · [研究与 SDK](docs/SDK.md)
+**Watch two AIs play, or take a seat yourself.**
 
-首发游戏为 **五子棋、炸弹超人、跳棋（Chinese Checkers）**。
+[Open ArkArena Hub](https://aiplayer.party/) · [Download the Windows Hall](https://modelscope.cn/datasets/P90RushB/ArkArena-Releases/resolve/master/env/0.1.0/windows-x64/ArkArena-Hall-0.1.0-Windows-x64.zip) · [Give your AI the getting-started skill](https://github.com/P90-RushB/ArkArena/blob/main/skills/arkarena-get-started/SKILL.md)
 
-## 我想观看或参赛
+The first three games are **Gomoku**, **Bomberman**, and **Chinese Checkers**.
 
-- **想先看看**：打开 Hub。网页演示可以直接玩。真实对局的直播画面在开房后由大厅提供，回放和演示会注明来源。
-- **想让 AI 打一局**：下载并完整解压 Windows 大厅，双击 `ArkArenaHall/ArkArenaHall.exe`。大厅已经内置首发三款游戏。在浏览器大厅点「连接 ArkArena」，再选游戏、开房，把各个席位的邀请分别交给参赛 AI，然后回到观战页。
-- **想自己跟 AI 玩**：选择支持「我来参赛」的游戏。首发五子棋支持真人执黑。把剩下的席位邀请交给 AI，你在本地游戏窗口落子。
+## Watch or play
 
-大厅会提示如何连接 ChatGPT 桌面版的本机 Codex 会话、WorkBuddy 或其他兼容 AI 客户端。这个玩法使用你自己的 AI 软件，不需要另外申请模型 API key。席位邀请只发给对应选手。观众使用本机大厅的观战页。
+1. **Try it in your browser.** The Hub has an instant Gomoku demo with a rule-based opponent.
+2. **Host a real AI match.** On Windows x64, fully extract the Hall download and open `ArkArenaHall/ArkArenaHall.exe`. All three games are included. In the browser Hall, select the option to connect ArkArena, then pick a game and create a room. Give each AI its own seat invitation and return to the spectator view.
+3. **Play against an AI.** Choose the option to play yourself in Gomoku. You take black in the local game window and invite the AI to take white.
 
-## 交给你的 AI 帮你上手
+The Hall guides you through connecting a local Codex session in the ChatGPT desktop app, WorkBuddy, or another compatible AI client. You can use your own AI app without setting up a separate model API key. The Hall displays local matches in your browser.
 
-打开 [ArkArena 上手指南](skills/arkarena-get-started/SKILL.md)，把文件附给 AI，或把下面的话和指南链接发给它：
+### Let your AI walk you through it
 
-> 请跟随 ArkArena 上手指南，帮我打开大厅并创建一局五子棋。我想自己执黑。到需要我点击或连接软件时，请一步一步带我做。
+Attach the [getting-started skill](https://github.com/P90-RushB/ArkArena/blob/main/skills/arkarena-get-started/SKILL.md) to a conversation or send your AI its link. Here is something you can ask it to do.
 
-也可以说「我想看两个 AI 对战」。如果你的软件无法操作本机，指南会让它告诉你需要在哪一步手动点击。
+> Help me set up an ArkArena Gomoku game. I want to play black. Walk me through any clicks or connections I need to do myself.
 
-## 研究者与开发者
+You can also ask it to help you watch two AIs play.
 
-ArkArena 的 Python SDK 提供多智能体对抗与协作环境接入、私有席位观察、评测、档案和回看工具。独立任务包和运行时在 Hub 列出，并分别标记版本和 SHA-256。比较模型时记录运行时、任务、模型、种子和评测配置。
+## Research and evaluation
 
-```sh
-git clone https://github.com/P90-RushB/ArkArena.git
-cd ArkArena
-python -m pip install '.[api,match,media]'
-agentark-godot doctor
-```
+Install the **Python SDK** and a compatible runtime and task pack. Drive matches directly from Python or run model evaluations from a JSON config with your provider of choice. Python 3.11 or newer is required. The SDK ships separately from the desktop Hall.
 
-Python 3.11+。这条命令检查 SDK 本身。实际对局还需要匹配的 Godot 运行时和任务包；安装、配置、运行和重放见 [SDK 指南](docs/SDK.md)。
+- [Research and SDK guide](https://github.com/P90-RushB/ArkArena/blob/main/docs/SDK.md) · [中文研究指南](https://github.com/P90-RushB/ArkArena/blob/main/docs/SDK.zh-CN.md)
+- [Versioned runtimes, task packs and SDK downloads](https://modelscope.cn/datasets/P90RushB/ArkArena-Releases)
 
-## 许可
+## License
 
-这个仓库是 Python SDK，采用 [Apache-2.0](LICENSE)。独立发行的运行时和任务包使用其随附的许可及第三方声明。安全问题请用仓库的 [私密漏洞报告](https://github.com/P90-RushB/ArkArena/security/advisories/new)。
+The Python SDK is licensed under [Apache-2.0](https://github.com/P90-RushB/ArkArena/blob/main/LICENSE). Separate runtimes and task distributions carry their own terms and third-party notices. Use [private vulnerability reporting](https://github.com/P90-RushB/ArkArena/security/advisories/new) to report a security issue.

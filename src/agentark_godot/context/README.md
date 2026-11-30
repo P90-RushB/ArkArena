@@ -1,6 +1,13 @@
-# Pure context core (opt-in, not wired into the harness)
+# Pure context core (opt-in)
 
-Public imports are from `agentark_godot.context` only. This package does not
+English | [简体中文](README.zh-CN.md)
+
+This document covers the pure import and planning layer. Native execution and
+harness integration elsewhere in the SDK have separate contracts; the limits
+below do not describe every module in `agentark_godot.context`. See the
+[component scope](../_notices/agentark_simple_context/COMPONENT_SCOPE.md).
+
+Public imports for this layer are from `agentark_godot.context` only. This layer does not
 change top-level exports, package version, task/config defaults, evaluator or
 runtime behavior. It requires only Python's standard library.
 
@@ -71,7 +78,7 @@ contains empty-slot templates plus worst-case note bounds, **not model output or
 executable requests**. Current/pins remain untouched; failure mutates nothing.
 Plans list still-required postconditions, including actual output validation,
 verified delivery, strict final shrinkage, exact final encoding and fresh durable
-activation. There is no model/dispatch callback in this package.
+activation. There is no model/dispatch callback in this pure layer.
 
 ## Resource and qualification limits
 
@@ -89,3 +96,7 @@ mechanical coverage under these assumptions. The 150-frame increment and
 three-leaf default. No summary semantic fidelity, actual provider/native
 delivery, 90/120-second live lifecycle, durable recovery or Task5 qualification
 is established. See the D2 plan/review and later G3–G6 gates.
+
+Those historical gate and fixture names identify the original evidence. They
+are not bundled installation prerequisites or a claim that all historical
+fixtures and review reports ship in the public SDK.
