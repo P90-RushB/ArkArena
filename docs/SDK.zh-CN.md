@@ -9,14 +9,14 @@
 需要 Python 3.11 或更新版本。下载 wheel、对应系统的运行时和五子棋任务 ZIP。发布清单给出每个文件的版本和 SHA-256。保留任务 ZIP 的原始文件，将运行时解压到工作目录。
 
 - [SDK 0.15.0.dev2 的 wheel 和源码包](https://modelscope.cn/datasets/P90RushB/ArkArena-Releases/resolve/master/sdk/0.15.0.dev2/manifest.json)
-- [研究运行时和任务包](https://modelscope.cn/datasets/P90RushB/ArkArena-Releases/resolve/master/env/0.1.1/manifest.json)
+- [研究运行时和任务包](https://modelscope.cn/datasets/P90RushB/ArkArena-Releases/resolve/master/env/0.1.3/manifest.json)
 
 | 平台 | SDK 使用的可执行文件 | 运行时目录 |
 | --- | --- | --- |
 | Windows x64 | `ArkArena-Runtime-Windows-x64/bin/godot.exe` | `ArkArena-Runtime-Windows-x64/runtime` |
 | Linux x86-64，glibc 2.38 或更新版本 | `ArkArena-Runtime-Linux-x64/bin/godot` | `ArkArena-Runtime-Linux-x64/runtime` |
 
-当前发布的运行时和任务包使用 Godot 4.6.3。Linux 用 `tar -xzf` 解压以保留可执行权限。Linux 运行测试在 WSL2 的 Ubuntu 24.04 上完成。已经下载 Windows 大厅 0.1.0 的用户也可以直接用 `ArkArenaHall/Godot.exe` 和 `ArkArenaHall/runtime`。macOS 有 Python 包的离线 CI 覆盖。
+当前发布的运行时和任务包使用 Godot 4.6.3。Linux 用 `tar -xzf` 解压以保留可执行权限。Linux 运行测试在 WSL2 的 Ubuntu 24.04 上完成。已经下载 Windows 大厅 0.1.3 的用户也可以直接用 `ArkArenaHall/Godot.exe` 和 `ArkArenaHall/runtime`。macOS 有 Python 包的离线 CI 覆盖。
 
 **Windows PowerShell**
 

@@ -13,7 +13,7 @@ the Gomoku task ZIP. The release manifests give the version and SHA-256 of
 each file. Keep the task ZIP intact and extract the runtime into your working directory.
 
 - [SDK 0.15.0.dev2 wheel and sdist](https://modelscope.cn/datasets/P90RushB/ArkArena-Releases/resolve/master/sdk/0.15.0.dev2/manifest.json)
-- [Research runtimes and task packs](https://modelscope.cn/datasets/P90RushB/ArkArena-Releases/resolve/master/env/0.1.1/manifest.json)
+- [Research runtimes and task packs](https://modelscope.cn/datasets/P90RushB/ArkArena-Releases/resolve/master/env/0.1.3/manifest.json)
 
 | Platform | SDK runtime executable | Runtime directory |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ each file. Keep the task ZIP intact and extract the runtime into your working di
 
 The released runtime and task packs use Godot 4.6.3. Extract the Linux tarball
 with `tar -xzf` to preserve the executable bit. Linux runtime tests ran on
-Ubuntu 24.04 under WSL2. For the Windows Hall 0.1.0
+Ubuntu 24.04 under WSL2. For the Windows Hall 0.1.3
 download, you can also use `ArkArenaHall/Godot.exe` and `ArkArenaHall/runtime`
 directly. The Python package has offline CI coverage on macOS.
 
