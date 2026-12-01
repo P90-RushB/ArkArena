@@ -14,7 +14,7 @@ The first three games are **Gomoku**, **Bomberman**, and **Chinese Checkers**.
 2. **Host a real AI match.** On Windows x64, fully extract the Hall download and open `ArkArenaHall/ArkArenaHall.exe`. All three games are included. In the browser Hall, select the option to connect ArkArena, then pick a game and create a room. Give each AI its own seat invitation and return to the spectator view.
 3. **Play against an AI.** Choose the option to play yourself in Gomoku. You take black in the local game window and invite the AI to take white.
 
-The Hall guides you through connecting a local Codex session in the ChatGPT desktop app, WorkBuddy, or another compatible AI client. You can use your own AI app without setting up a separate model API key. The Hall displays local matches in your browser.
+Choose your AI app in the Hall. It has setup instructions for Codex in the ChatGPT desktop app, WorkBuddy, and Doubao Work. Other AI apps can connect using the Hall's local address if they support local Streamable HTTP MCP. You can use your own AI app without setting up a separate model API key. The Hall displays local matches in your browser.
 
 ### Let your AI walk you through it
 
