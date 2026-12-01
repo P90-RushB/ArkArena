@@ -24,6 +24,7 @@ from .errors import ActionRejected, ProtocolError, RuntimeFailure
 from .admin_audit import AdministrativeAudit, OPERATIONS as ADMIN_OPERATIONS
 from .strategy_delivery import validate_delivery_identity
 from .runtime_json import NUL_ERROR_CODE, NUL_ERROR_MESSAGE
+from ._runtime_launch import project_arguments
 from .numeric_json import (PROTOCOL, CODEC, NumericCodecError, encode_frame, decode_frame,
                            MAX_SNAPSHOT_NODES, measure, self_test)
 
@@ -90,6 +91,7 @@ class Arena:
         self._worker_job = None
         self._log = None
         self._tmp = None
+        self._marker_windows_cleanup = False
         self._watcher = None
         self._fault_monitor = None
         self._fault = None
@@ -117,8 +119,15 @@ class Arena:
         # Validate before opening sockets, temp files or a child process. Keep
         # cls() argument-free for existing Arena subclasses.
         transcript_mode = validate_transcript_mode(transcript_mode)
+        project_args = project_arguments(project=project, packaged=packaged, main_pack=main_pack)
+        process_options = {}
+        if not packaged and main_pack is None and project_args[0] == '--main-pack':
+            # Distributed packs live at <distribution>/runtime/arkarena.pck.
+            # Godot resolves external native bin/ sidecars from the worker cwd.
+            process_options['cwd'] = str(Path(project_args[1]).parent.parent)
         self_test()
         self = cls()
+        self._marker_windows_cleanup = bool(process_options) and os.name == "nt"
         self._transcript_mode = transcript_mode
         self.runtime_options = validate_runtime_options(runtime_options)
         self.timeout = timeout
@@ -138,17 +147,15 @@ class Arena:
                                        ping_timeout=None)
             port = self._server.sockets[0].getsockname()[1]
             exe = shutil.which(executable) or executable
+            if process_options and ('/' in os.fspath(exe) or '\\' in os.fspath(exe)):
+                # Resolve caller-relative executable paths before changing cwd.
+                exe = str(Path(exe).resolve())
             argv = [exe, "--audio-driver", "Dummy"]
             if not graphics:
                 argv += ["--headless"]
             else:
                 argv += ["--rendering-method", "gl_compatibility"]
-            if not packaged:
-                if project is None:
-                    raise ValueError("project is required for an editor runtime")
-                argv += ["--path", str(Path(project).resolve())]
-            if main_pack is not None:
-                argv += ["--main-pack", str(Path(main_pack).resolve())]
+            argv += project_args
             argv += ["--", "--endpoint", f"ws://127.0.0.1:{port}"]
             allowed = {"PATH", "HOME", "LANG", "LC_ALL", "DISPLAY", "WAYLAND_DISPLAY",
                        "XAUTHORITY", "XDG_RUNTIME_DIR", "SYSTEMROOT", "WINDIR", "TEMP", "TMP",
@@ -161,9 +168,17 @@ class Arena:
             env["XDG_CONFIG_HOME"] = str(Path(self._tmp.name) / "config")
             env["XDG_DATA_HOME"] = str(Path(self._tmp.name) / "data")
             env["XDG_CACHE_HOME"] = str(Path(self._tmp.name) / "cache")
+            if self._marker_windows_cleanup:
+                # Packed workers use the distribution cwd for native sidecars,
+                # but Godot/driver caches must remain inside disposable storage.
+                for key, folder in (("APPDATA", "roaming"), ("LOCALAPPDATA", "local"),
+                                    ("PROGRAMDATA", "program")):
+                    directory = Path(self._tmp.name) / "appdata" / folder
+                    directory.mkdir(parents=True, exist_ok=True)
+                    env[key] = str(directory)
             self._process = await asyncio.create_subprocess_exec(
                 *argv, stdout=self._log, stderr=self._log, env=env,
-                start_new_session=(os.name == "posix"))
+                start_new_session=(os.name == "posix"), **process_options)
             if os.name == "nt":
                 from ._windows_job import WorkerJob
                 self._worker_job = WorkerJob(self._process.pid)
@@ -173,8 +188,15 @@ class Arena:
             if self.runtime_options and self.hello.get("journal_transport") != JOURNAL_TRANSPORT:
                 raise ValueError("Runtime does not support runtime_options/paged journals")
             return self
-        except BaseException:
-            await self.close()
+        except BaseException as primary:
+            if not self._marker_windows_cleanup:
+                await self.close()
+                raise
+            try:
+                await self.close()
+            except BaseException as cleanup_error:
+                primary.add_note("Worker cleanup failed (" + type(cleanup_error).__name__ +
+                                 "); temporary worker files may remain.")
             raise
 
     @property
@@ -1052,8 +1074,22 @@ class Arena:
             self._last_log = self.runtime_log()
             self._log.close()
         if self._tmp:
-            self._tmp.cleanup()
+            await self._cleanup_temporary_directory()
         self._fail_pending(RuntimeFailure("Arena closed"))
+
+    async def _cleanup_temporary_directory(self):
+        # Graphics drivers may release private cache files shortly after worker
+        # exit. Retry only known Windows lock/access/directory-not-empty errors
+        # for marker workers. Exhaustion remains a visible cleanup failure.
+        for attempt in range(3):
+            try:
+                self._tmp.cleanup()
+                return
+            except OSError as exc:
+                if (not self._marker_windows_cleanup or attempt == 2 or
+                        getattr(exc, "winerror", None) not in (5, 32, 33, 145)):
+                    raise
+                await asyncio.sleep(.1 * (attempt + 1))
 
     async def __aenter__(self):
         return self

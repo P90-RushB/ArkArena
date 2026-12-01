@@ -61,7 +61,7 @@ python -m agentark_godot replay --godot PATH_TO_EXECUTABLE --project PATH_TO_RUN
 
 ## 调用模型跑评测
 
-将 [gomoku-evaluation.json](../examples/research/gomoku-evaluation.json) 复制到工作目录。其中的路径相对于配置文件解析。在 Linux 上，把 `runtime.executable` 和 `runtime.project` 改成上表中的 Linux 路径。这些运行时从项目目录启动，`runtime.packaged` 留空或设为 false。示例使用无图形的结构化观察。图像任务需要按任务文档设置图形和观察选项。
+将 [gomoku-evaluation.json](../examples/research/gomoku-evaluation.json) 复制到工作目录。其中的路径相对于配置文件解析。在 Linux 上，把 `runtime.executable` 和 `runtime.project` 改成上表中的 Linux 路径。`runtime.packaged` 留空或设为 false。同一个 `runtime.project` 目录参数兼容旧的散文件工程和加密运行时包：SDK 会识别 `arkarena-runtime.json` 并自动加载旁边的 `arkarena.pck`，可执行文件应使用该运行时包自带的版本。`Arena.launch(project=..., executable=...)`、`doctor` 和 CLI 都支持此布局；显式指定 `packaged`/`main_pack` 的旧调用保持原行为。示例使用无图形的结构化观察。图像任务需要按任务文档设置图形和观察选项。
 
 分别为 `black` 和 `white` 填写服务的 `base_url`（通常以 `/v1` 结尾）和模型 ID。把密钥放在 `api_key_env` 指定的环境变量里。安装 `api` 可选依赖可接入兼容 Chat Completions 的服务。也可选装 `litellm`，或安装并登录单独的 Codex CLI。
 

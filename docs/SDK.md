@@ -78,8 +78,13 @@ python -m agentark_godot replay --godot PATH_TO_EXECUTABLE --project PATH_TO_RUN
 Copy [gomoku-evaluation.json](../examples/research/gomoku-evaluation.json) into
 your working directory. Paths in it are relative to the config file. On Linux,
 set `runtime.executable` and `runtime.project` to the Linux paths in the
-table. These runtimes use a project directory, so keep `runtime.packaged`
-unset or false. The supplied config uses a headless structured observation.
+table. Keep `runtime.packaged` unset or false. The same `runtime.project`
+directory works with both older loose projects and encrypted runtime bundles:
+the SDK recognizes `arkarena-runtime.json` and launches its adjacent
+`arkarena.pck` automatically. Use the executable supplied with that bundle.
+`Arena.launch(project=..., executable=...)`, `doctor`, and the CLI accept this
+same layout; existing explicit `packaged`/`main_pack` calls keep their behavior.
+The supplied config uses a headless structured observation.
 Image-based tasks require their documented graphics and observation settings.
 
 For both `black` and `white`, replace `base_url` with your provider's API base

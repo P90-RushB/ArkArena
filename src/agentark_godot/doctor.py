@@ -11,9 +11,9 @@ import sys
 def diagnose(config_path=None):
     """Return bounded, credential-free findings, not a runtime certification.
 
-    Only explicitly supplied configuration/task files and package metadata are
-    read. No environment credentials, CLI session files, SDK imports, downloads,
-    subprocesses, inference or output directories are used.
+    Only explicitly supplied configuration/task files, runtime launch markers
+    and package metadata are read. No environment credentials, CLI session files,
+    SDK imports, downloads, subprocesses, inference or output directories are used.
     """
     checks = []
     def add(name, status, code, hint):
@@ -61,10 +61,21 @@ def diagnose(config_path=None):
             exe = runtime.get('executable', 'godot')
             executable('runtime', str(local(exe)) if '/' in exe or '\\' in exe else exe)
             if not runtime.get('packaged', False):
+                from ._runtime_launch import project_arguments
                 project = local(runtime['project'])
-                exists = (project / 'project.godot').is_file()
-                add('project', 'ok' if exists else 'error', 'project_present' if exists else 'project_missing',
-                    'Project file exists; protocol compatibility is not checked.' if exists else 'Supply the companion trusted runtime project, not just a stock Godot install.')
+                try:
+                    arguments = project_arguments(project=project)
+                except (OSError, ValueError):
+                    add('project', 'error', 'runtime_marker_invalid',
+                        'Supply a valid runtime launch marker and its adjacent regular pack file.')
+                else:
+                    if arguments[0] == '--main-pack':
+                        add('project', 'ok', 'runtime_pack_present',
+                            'Runtime marker and pack exist; executable, pack contents and protocol compatibility are not checked.')
+                    else:
+                        exists = (project / 'project.godot').is_file()
+                        add('project', 'ok' if exists else 'error', 'project_present' if exists else 'project_missing',
+                            'Project file exists; protocol compatibility is not checked.' if exists else 'Supply the companion trusted runtime project or packaged runtime directory, not just a stock Godot install.')
             try:
                 task = local(config['task'])
                 manifest = inspect_pack(task) if task.suffix == '.zip' else read_manifest(task)[0]
