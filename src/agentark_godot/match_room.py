@@ -71,7 +71,10 @@ class MatchError(Exception):
 
 
 class MatchRoom:
-    def __init__(self, arena, record: Path, names=None, *, models=None, commentary='off', viewer_display='character'):
+    def __init__(self, arena, record: Path, names=None, *, models=None, commentary='off',
+                 viewer_display='character', viewer_locale=None):
+        if viewer_locale is not None and viewer_locale not in ('en', 'zh-CN'):
+            raise ValueError('Unsupported viewer locale')
         self.arena = arena
         self.record = record
         self.public = PublicMatch(names=names or {}, models=models or {}, commentary_visibility=commentary)
@@ -82,6 +85,7 @@ class MatchRoom:
         self.archive_root = None
         self.archiver = None
         self.viewer_display = viewer_display
+        self.viewer_locale = viewer_locale
 
     async def close(self):
         await asyncio.gather(*self.in_flight, return_exceptions=True)
@@ -151,7 +155,10 @@ class MatchRoom:
             if self.public.status == 'waiting' and ready != self.public.ready:
                 try:
                     if ready == SEATS:
-                        await self.arena.reset(config={'viewer_display': self.viewer_display, 'barrier_timeout': 180})
+                        config = {'viewer_display': self.viewer_display, 'barrier_timeout': 180}
+                        if self.viewer_locale is not None:
+                            config['locale'] = self.viewer_locale
+                        await self.arena.reset(config=config)
                         observation = await self.arena.agent('black').observe(purpose='passive')
                         state = observation['observation']['state']
                         if (observation['tick'] != 0 or state['size'] != self.public.size
